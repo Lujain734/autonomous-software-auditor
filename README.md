@@ -1,6 +1,6 @@
 # Autonomous Software Auditor
 
-**Author:** Lujain — SDAIA Academy, Advanced Agentic AI Systems Engineering
+**Author:** Lujain Alhusan — SDAIA Academy, Advanced Agentic AI Systems Engineering
 
 > A multi-agent AI system that reads a Python project, finds hidden bugs, **proves** each one by re-running a test, and reports only verified issues before deployment.
 >

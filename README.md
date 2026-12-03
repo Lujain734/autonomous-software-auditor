@@ -163,4 +163,4 @@ pytest -v                                # run the tests
 ---
 
 ## SDAIA Academy GitHub Repository Link
-`https://github.com/Lujain734/autonomous-software-auditor` ← replace with your repository link
+[https://github.com/SDAIAAcademy](https://github.com/SDAIAAcademy) ← replace with your repository link

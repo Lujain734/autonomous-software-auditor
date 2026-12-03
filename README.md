@@ -1,5 +1,7 @@
 # Autonomous Software Auditor
 
+**Author:** Lujain — SDAIA Academy, Advanced Agentic AI Systems Engineering
+
 > A multi-agent AI system that reads a Python project, finds hidden bugs, **proves** each one by re-running a test, and reports only verified issues before deployment.
 >
 > LLM: **OpenAI `gpt-oss-120b` on Groq** · Orchestration: **LangGraph**
@@ -105,11 +107,15 @@ Every agent step (with duration), tool call, guardrail event and error is writte
 The LLM tests use a fake LLM, so they need no API key and always give the same result.
 
 ### Results on the sample project
-| Metric | Offline mode | With Groq |
+| Metric | Offline mode | With Groq (gpt-oss-120b) |
 |---|---|---|
-| Planted bugs found | 10 / 11 | *fill in after your run* |
-| False-positive rate | 0% | |
-| Audit time | ~50 s | |
+| Planted bugs found (recall) | 10 / 11 (91%) | 10 / 11 (91%) |
+| Total findings reported | 10 | 11 |
+| Bugs verified by re-running a test | 7 | 8 |
+| False-positive rate | 0% | 0% |
+| Tests generated autonomously | 144 | 159 |
+| Testing rounds (reflection loop) | 2 | 2 |
+| Audit time | ~50 s | ~61 s |
 
 ---
 
@@ -126,7 +132,7 @@ The LLM tests use a fake LLM, so they need no API key and always give the same r
 
 ## Installation and Setup
 ```bash
-git clone https://github.com/<your-username>/autonomous-software-auditor.git
+git clone https://github.com/Lujain734/autonomous-software-auditor.git
 cd autonomous-software-auditor
 pip install -r requirements.txt
 cp .env.example .env        # then paste your Groq key into .env
@@ -157,4 +163,4 @@ pytest -v                                # run the tests
 ---
 
 ## SDAIA Academy GitHub Repository Link
-`https://github.com/<your-username>/autonomous-software-auditor` ← replace with your repository link
+`https://github.com/Lujain734/autonomous-software-auditor` ← replace with your repository link

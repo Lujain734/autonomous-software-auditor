@@ -157,4 +157,4 @@ pytest -v                                # run the tests
 ---
 
 ## SDAIA Academy GitHub Repository Link
-`https://github.com/SDAIAAcademy` 
+[https://github.com/SDAIAAcademy](https://github.com/SDAIAAcademy)

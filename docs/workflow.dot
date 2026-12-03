@@ -1,0 +1,15 @@
+digraph W {
+  graph [rankdir=TB, fontname="Helvetica", bgcolor="white", pad=0.3, ranksep=0.35, label="LangGraph workflow", labelloc=t, fontsize=18];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#666666", fillcolor="#cce3fd"];
+  edge  [color="#666666", fontname="Helvetica", fontsize=10];
+  s [label="START", shape=circle, fillcolor="#efefef", fontsize=9];
+  e1 [label="END", shape=doublecircle, fillcolor="#efefef", fontsize=9];
+  e2 [label="END", shape=doublecircle, fillcolor="#efefef", fontsize=9];
+  ig [label="input_guard"]; an [label="analyzer"]; te [label="tester"]; rv [label="reviewer"]; rp [label="report"];
+  d1 [label="valid project?", shape=diamond, fillcolor="#fde2cf"];
+  d2 [label="unproven suspects\n& rounds left?", shape=diamond, fillcolor="#fde2cf"];
+  s -> ig -> d1; d1 -> e1 [label=" no"]; d1 -> an [label=" yes"];
+  an -> te -> rv -> d2;
+  d2 -> te [label=" yes: reflection loop\n (feedback to Tester)", color="#f47230", fontcolor="#f47230"];
+  d2 -> rp [label=" no"]; rp -> e2;
+}

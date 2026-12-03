@@ -1,0 +1,28 @@
+digraph A {
+  graph [rankdir=LR, fontname="Helvetica", bgcolor="white", pad=0.4, nodesep=0.5, ranksep=0.6,
+         label="Autonomous Software Auditor (lite) — Architecture", labelloc=t, fontsize=18];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#666666", fillcolor="#ffffff"];
+  edge  [color="#666666", fontname="Helvetica", fontsize=9];
+
+  in  [label="Project folder\n+ spec.md", fillcolor="#efefef"];
+  ig  [label="Input Guard\n(validation)", color="#ec4647"];
+  an  [label="Agent 1: Analyzer\nsecurity scan · pyflakes\nLLM review → suspects (plan)", fillcolor="#cce3fd"];
+  te  [label="Agent 2: Tester\nspec · edge · LLM tests\nrun in sandbox", fillcolor="#cce3fd"];
+  rv  [label="Agent 3: Reviewer\nre-run to verify · dedupe\nseverity · reflection", fillcolor="#cce3fd"];
+  rp  [label="Audit report\nbug · evidence · location\nrepro test · severity", fillcolor="#efefef"];
+
+  llm [label="Groq LLM\ngpt-oss-120b", color="#00a888"];
+  pf  [label="pyflakes", color="#00a888"];
+  sb  [label="pytest sandbox\n(timeouts, no keys)", color="#00a888"];
+  gr  [label="Guardrails\ninjection redaction · secret masking\ntest-code safety check", color="#ec4647"];
+  lg  [label="JSONL logs\nsteps · tool calls · errors", color="#6a4ce2"];
+
+  in -> ig -> an -> te -> rv -> rp [penwidth=1.6];
+  rv -> te [label=" retest unproven\n suspects", style=dashed, color="#f47230", fontcolor="#f47230", constraint=false];
+  an -> llm [style=dotted, arrowhead=none]; te -> llm [style=dotted, arrowhead=none];
+  an -> pf  [style=dotted, arrowhead=none];
+  te -> sb  [style=dotted, arrowhead=none]; rv -> sb [style=dotted, arrowhead=none];
+  gr -> an  [style=dotted, arrowhead=none]; gr -> te [style=dotted, arrowhead=none];
+  { rank=same; an; pf; } { rank=same; te; llm; sb; } { rank=same; rv; lg; }
+  rv -> lg [style=invis];
+}

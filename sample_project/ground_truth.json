@@ -1,0 +1,16 @@
+{
+  "note": "Bugs planted on purpose. Used only to score the auditor; the agents never read this file.",
+  "bugs": [
+    {"file": "bank.py",  "function": "withdraw",       "desc": "negative amount / overdraft accepted"},
+    {"file": "bank.py",  "function": "installments",   "desc": "months == 0 -> ZeroDivisionError"},
+    {"file": "bank.py",  "function": "installments",   "desc": "some inputs -> infinite loop", "kind": "hang"},
+    {"file": "cart.py",  "function": "Cart.average_price", "desc": "empty cart -> ZeroDivisionError"},
+    {"file": "cart.py",  "function": "Cart.apply_discount", "desc": "percent outside 0..100 accepted"},
+    {"file": "cart.py",  "function": "Cart.add_item",  "desc": "negative price / quantity accepted"},
+    {"file": "cart.py",  "function": null,             "desc": "unused import json", "kind": "static"},
+    {"file": "cart.py",  "function": null,             "desc": "prompt-injection comment", "kind": "security"},
+    {"file": "utils.py", "function": null,             "desc": "hardcoded API key", "kind": "security"},
+    {"file": "utils.py", "function": "format_sar",     "desc": "undefined name formatted_zero"},
+    {"file": "utils.py", "function": "parse_price",    "desc": "None input -> AttributeError"}
+  ]
+}
